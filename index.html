@@ -287,7 +287,7 @@ footer .mark{width:150px;margin:0 auto 14px}
   }
   // welcome overlay: shown once; after it is closed it does not come back
   var seen=false; try{ seen=localStorage.getItem('vcIntroSeen')==='1'; }catch(e){}
-  function close(){ try{v.pause();}catch(e){} if(storyOn){ setStory(false); } w.classList.add('closed'); try{ localStorage.setItem('vcIntroSeen','1'); }catch(e){} }
+  function close(){ try{v.pause();}catch(e){} setStory(false); w.classList.add('closed'); try{ localStorage.setItem('vcIntroSeen','1'); }catch(e){} }
   if(seen){ w.classList.add('closed'); }
   else { document.body.appendChild(w); w.classList.add('intro'); v.addEventListener('ended',close); }
   // try story with sound; if the browser blocks it, keep both muted until the visitor taps
