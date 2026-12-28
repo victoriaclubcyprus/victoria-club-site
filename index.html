@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victoria Club Girne</title>
+<meta name="claude:search" content="Victoria Club is a night club in Girne, Northern Cyprus. The page shows a dark, light-filled hero, upcoming nights and events, a photo gallery, opening hours and contact links for phone and Instagram. Other names: Victoria Club Kyrenia, nightclub website, gece kulübü.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Plan: dark room lit by amber spotlights and green LED strips. One display serif, one body sans. */
+  --bg:#07050a;
+  --panel:#120c16;
+  --text:#f4efe9;
+  --muted:#a89cad;
+  --amber:#f2b441;
+  --led:#38ff7a;
+  --plum:#6b1f5c;
+  --display:"Cinzel", Georgia, serif;
+  --body:"Manrope", system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);color-scheme:dark}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* fixed quick-access bar */
+.quick{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;flex-direction:column;gap:12px}
+.quick a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid rgba(242,180,65,.45);color:var(--amber);box-shadow:0 6px 22px rgba(0,0,0,.45);transition:transform .2s,background .2s}
+.quick a:hover{transform:scale(1.08);background:var(--amber);color:#1a1006}
+.quick svg{width:24px;height:24px;fill:currentColor}
+.quick a[aria-label="WhatsApp"]{border-color:rgba(56,255,122,.5);color:var(--led)}
+.quick a[aria-label="WhatsApp"]:hover{background:var(--led);color:#06210f}
+.quick-left{left:18px;right:auto}
+@media (max-width:640px){.quick{right:12px;bottom:12px}.quick-left{left:12px;right:auto}.quick a{width:46px;height:46px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+header.top{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:linear-gradient(#07050ae6,#07050a00)}
+header.top .mark{width:120px}
+nav.menu{display:flex;gap:22px;font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+nav.menu a{text-decoration:none;opacity:.8}
+nav.menu a:hover{color:var(--amber);opacity:1}
+
+/* hero: light beams + LED glow instead of a video file */
+.hero{position:relative;min-height:min(92vh,760px);display:grid;place-items:start center;overflow:hidden;text-align:center;padding:56px 20px 80px}
+.hero::before,.hero::after{content:"";position:absolute;inset:-20%;pointer-events:none}
+.hero::before{background:
+  conic-gradient(from 200deg at 50% 100%, transparent 0deg, rgba(242,180,65,.28) 12deg, transparent 26deg, transparent 180deg, rgba(56,255,122,.22) 192deg, transparent 206deg),
+  conic-gradient(from 20deg at 50% 100%, transparent 0deg, rgba(242,180,65,.22) 10deg, transparent 22deg, transparent 160deg, rgba(107,31,92,.35) 172deg, transparent 186deg);
+  animation:sweep 14s ease-in-out infinite alternate;filter:blur(6px)}
+.hero::after{background:radial-gradient(ellipse at 50% 110%, rgba(56,255,122,.22), transparent 55%), radial-gradient(ellipse at 50% -10%, rgba(107,31,92,.45), transparent 60%)}
+@keyframes sweep{from{transform:rotate(-6deg) scale(1)}to{transform:rotate(6deg) scale(1.08)}}
+.hero .inner{position:relative;z-index:1;max-width:900px}
+.hero .logo{max-width:100%}
+.hero .logo{width:min(720px,90vw);margin:0 auto 14px;display:block;animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{from{filter:drop-shadow(0 0 4px rgba(242,180,65,.25))}to{filter:drop-shadow(0 0 22px rgba(242,180,65,.55))}}
+.hero p.tag{font-family:var(--display);letter-spacing:.32em;text-transform:uppercase;color:var(--amber);margin:0 0 30px;font-size:clamp(13px,2vw,17px)}
+.cta{display:inline-flex;gap:10px;align-items:center;margin:6px;padding:15px 26px;border-radius:999px;text-decoration:none;font-weight:800;letter-spacing:.06em;font-size:14px;text-transform:uppercase;transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.cta.primary{background:var(--amber);color:#1a1006}
+.cta.ghost{border:1px solid rgba(244,239,233,.4)}
+.hero .free{margin-top:26px;font-size:14px;color:var(--led);letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+
+.bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.55}
+.hero::after{z-index:0}
+.hero{background:linear-gradient(180deg,#07050a 0%,#07050a66 40%,#07050a 100%)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:40px;align-items:center;max-width:1180px;width:100%}
+.hero-grid .inner{text-align:left}
+.hero-grid .logo{margin-left:0}
+.hero-grid .tag{text-align:left}
+.story-wrap{position:relative}
+.story-close{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(244,239,233,.5);background:rgba(7,5,10,.75);color:var(--text);font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.story-close:hover{background:var(--amber);color:#1a1006;border-color:var(--amber)}
+.story-wrap.closed{display:none}
+.story-vid{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;border:1px solid rgba(242,180,65,.35);box-shadow:0 0 40px rgba(242,180,65,.18);background:var(--panel)}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;justify-items:center}.hero-grid .inner{text-align:center}.hero-grid .logo{margin:0 auto 14px}.hero-grid .tag{text-align:center}.story-vid{max-width:280px}}
+/* story section */
+.story{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:40px;align-items:center}
+.story video{width:100%;border-radius:22px;border:1px solid rgba(244,239,233,.1);aspect-ratio:9/16;object-fit:cover;background:var(--panel)}
+.story p{color:var(--muted);line-height:1.7;max-width:52ch}
+@media (max-width:760px){.story{grid-template-columns:1fr}.story video{max-width:300px;margin:0 auto}}
+
+/* marquee */
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid rgba(244,239,233,.1);background:var(--panel);padding:18px 0}
+.marquee div{display:inline-block;padding-left:100%;animation:run 28s linear infinite;font-family:var(--display);font-size:clamp(18px,3vw,28px);letter-spacing:.2em;color:var(--text)}
+.marquee span{color:var(--led);margin:0 22px}
+@keyframes run{to{transform:translateX(-100%)}}
+
+section{padding:88px 24px;max-width:1180px;margin:0 auto}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,4.5vw,48px);letter-spacing:.06em;margin:0 0 10px;text-wrap:balance}
+.eyebrow{color:var(--amber);font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;margin:0 0 10px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 40px;line-height:1.6}
+
+/* events */
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.event{position:relative;background:var(--panel);border:1px solid rgba(244,239,233,.08);border-radius:18px;padding:26px;overflow:hidden;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end}
+.event::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(107,31,92,.55),transparent 60%);}
+.event:nth-child(2)::before{background:linear-gradient(160deg,rgba(56,255,122,.35),transparent 60%)}
+.event:nth-child(3)::before{background:linear-gradient(160deg,rgba(242,180,65,.4),transparent 60%)}
+.event > *{position:relative}
+.event .date{font-family:var(--display);color:var(--amber);font-size:14px;letter-spacing:.14em;margin:0 0 8px}
+.event h3{font-family:var(--display);font-size:26px;margin:0 0 8px;letter-spacing:.04em}
+.event p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.gallery figure{margin:0;border-radius:18px;overflow:hidden;background:var(--panel)}
+.gallery img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s}
+.gallery figure:hover img{transform:scale(1.04)}
+
+/* info */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--panel);border-radius:18px;padding:26px;border:1px solid rgba(244,239,233,.08)}
+.card h3{font-family:var(--display);letter-spacing:.08em;margin:0 0 10px;font-size:18px;color:var(--amber)}
+.card p,.card li{color:var(--muted);line-height:1.6;margin:0}
+.card ul{padding-left:18px;margin:0}
+.card a{color:var(--text);font-weight:800;text-decoration:none;border-bottom:1px solid var(--led)}
+
+footer{padding:40px 24px 60px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid rgba(244,239,233,.08)}
+footer .mark{width:150px;margin:0 auto 14px}
+
+@media (max-width:640px){
+  nav.menu{display:none}
+  header.top .mark{width:88px}
+  section{padding:64px 18px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img class="mark" src="logo-transparent.png" alt="Victoria Club">
+  <nav class="menu" aria-label="Ana menü">
+    <a href="#etkinlikler">Etkinlikler</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#bilgi">Bilgi</a>
+    <a href="iletisim.html">İletişim</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <video class="bgvid" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true">
+      <source src="hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-grid">
+    <div class="inner">
+      <img class="logo" src="logo-transparent.png" alt="Victoria Club logosu">
+      <p class="tag">The Spirit of Victory · Girne</p>
+      <a class="cta primary" href="tel:+905469990007">Masa Rezervasyonu</a>
+      <a class="cta ghost" href="https://www.instagram.com/victoriaclubcyprus" target="_blank" rel="noopener">Instagram</a>
+      <p class="free">Ücretsiz giriş · Etkinliğe göre değişir</p>
+    </div>
+    <div class="story-wrap" id="storyWrap">
+      <button type="button" class="story-close" id="storyClose" aria-label="Videoyu kapat">×</button>
+      <video class="story-vid" id="storyVid" autoplay muted loop playsinline preload="auto" poster="story-poster.jpg" aria-label="Victoria Club tanıtım videosu">
+        <source src="story.mp4" type="video/mp4">
+      </video>
+    </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div>VICTORIA CLUB <span>●</span> DJ NIGHTS <span>●</span> LIVE PERFORMANCES <span>●</span> FREE ENTRY <span>●</span> THE SPIRIT OF VICTORY <span>●</span> GİRNE <span>●</span></div>
+  </div>
+
+  <section id="etkinlikler">
+    <p class="eyebrow">Gecenin programı</p>
+    <h2>Yaklaşan Geceler</h2>
+    <p class="lead">Her hafta farklı DJ setleri ve canlı performanslar. Aşağıdaki kartları etkinlik planına göre güncelleyebilirsiniz.</p>
+    <div class="events">
+      <article class="event">
+        <p class="date">Yakında · 22:30</p>
+        <h3>Grand Opening Gecesi</h3>
+        <p>Canlı performanslar, top DJ setleri ve sürprizlerle açılış gecesi.</p>
+      </article>
+      <article class="event">
+        <p class="date">Haftalık · Cuma</p>
+        <h3>Ritim Gecesi</h3>
+        <p>Dans pisti, neon ışıklar ve sabaha kadar elektronik müzik.</p>
+      </article>
+      <article class="event">
+        <p class="date">Haftalık · Cumartesi</p>
+        <h3>Victory Night</h3>
+        <p>Konuk DJ'ler ve özel konsept geceler.</p>
+      </article>
+    </div>
+    <p class="note">Tarihler ve program örnek amaçlıdır; gerçek etkinlikleri Instagram hesabımızdan takip edebilirsiniz.</p>
+  </section>
+
+  <section id="galeri">
+    <p class="eyebrow">Mekân</p>
+    <h2>Atmosferi Görün</h2>
+    <p class="lead">Gece ve gündüz Victoria Club: altın detaylı cephe, aydınlatılmış tabela ve giriş.</p>
+    <div class="gallery">
+      <figure><img src="mekan-gece-4.jpg" alt="Victoria Club gece cephesi, altın renkli duvar sanatı ve aydınlatılmış teras" loading="lazy"></figure>
+      <figure><img src="mekan-gece-3.jpg" alt="Victoria Club gece cephe görünümü" loading="lazy"></figure>
+      <figure><img src="mekan-gece-2.jpg" alt="Victoria Club aydınlatılmış tabela" loading="lazy"></figure>
+      <figure><img src="mekan-gece-5.jpg" alt="Victoria Club girişi, bordo perde ve gece aydınlatması" loading="lazy"></figure>
+      <figure><img src="mekan-gece-1.jpg" alt="Victoria Club gece girişi" loading="lazy"></figure>
+      <figure><img src="mekan-gunduz-1.jpg" alt="Victoria Club gündüz görünümü, tabela ve duvar sanatı" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section id="bilgi">
+    <p class="eyebrow">Ziyaret</p>
+    <h2>Bilgi</h2>
+    <div class="info">
+      <div class="card">
+        <h3>Giriş</h3>
+        <p>Ücretsiz giriş. Etkinlik ve grup durumuna göre özel kurallar uygulanabilir.</p>
+      </div>
+      <div class="card">
+        <h3>Çalışma Saatleri</h3>
+        <ul>
+          <li>Çarşamba, Cuma ve Cumartesi: 22:00 – 04:30</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Adres</h3>
+        <p>Mete Adanır Cd. 11d, Girne 9930, KKTC</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=35.3336139,33.3118882" target="_blank" rel="noopener">Yol tarifi al</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-embed" style="max-width:1100px;margin:40px auto;padding:0 20px">
+    <h2>Konum</h2>
+    <p>Mete Adanır Cd. 11d, Girne 9930, Kuzey Kıbrıs</p>
+    <iframe src="https://www.google.com/maps?q=35.3336139,33.3118882&amp;z=17&amp;output=embed" width="100%" height="380" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Victoria Club Girne konumu"></iframe>
+  </section>
+</main>
+
+<footer>
+  <img class="mark" src="logo-transparent.png" alt="">
+  © Victoria Club · Girne, KKTC
+</footer>
+
+<nav class="quick" aria-label="Hızlı erişim">
+  <a href="https://www.instagram.com/victoriaclubcyprus" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg>
+  </a>
+  <a href="https://wa.me/905469990007" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.6 15.7 2.2 13.9 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm5.9-7.3c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
+  </a>
+</nav>
+<nav class="quick quick-left" aria-label="Konum">
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=35.3336139,33.3118882" target="_blank" rel="noopener" aria-label="Konum" title="Konum">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a8.4 8.4 0 00-8.4 8.4C3.6 14.6 12 24 12 24s8.4-9.4 8.4-15.6A8.4 8.4 0 0012 0zm0 11.4a3 3 0 110-6 3 3 0 010 6z"/></svg>
+  </a>
+</nav>
+<script>
+(function(){
+  var w=document.getElementById('storyWrap'),b=document.getElementById('storyClose'),v=document.getElementById('storyVid');
+  if(!w||!b)return;
+  b.addEventListener('click',function(){ try{v.pause();}catch(e){} w.classList.add('closed'); });
+})();
+</script>
+</body>
+</html>
