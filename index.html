@@ -285,17 +285,19 @@ footer .mark{width:150px;margin:0 auto 14px}
     if(bg){ bg.muted=on; if(!on){ var p=bg.play(); if(p&&p.catch)p.catch(function(){}); } }
     render();
   }
-  // welcome overlay: move the video in front of the page
-  document.body.appendChild(w); w.classList.add('intro');
-  function close(){ try{v.pause();}catch(e){} if(storyOn){ setStory(false); } w.classList.add('closed'); }
-  v.addEventListener('ended',close);
+  // welcome overlay: shown once; after it is closed it does not come back
+  var seen=false; try{ seen=localStorage.getItem('vcIntroSeen')==='1'; }catch(e){}
+  function close(){ try{v.pause();}catch(e){} if(storyOn){ setStory(false); } w.classList.add('closed'); try{ localStorage.setItem('vcIntroSeen','1'); }catch(e){} }
+  if(seen){ w.classList.add('closed'); }
+  else { document.body.appendChild(w); w.classList.add('intro'); v.addEventListener('ended',close); }
   // try story with sound; if the browser blocks it, keep both muted until the visitor taps
-  v.muted=false; storyOn=true;
+  if(seen){ storyOn=false; }
+  else { v.muted=false; storyOn=true;
   var p=v.play();
   if(p&&p.catch){ p.catch(function(){ v.muted=true; v.play(); storyOn=false; if(bg)bg.muted=true; render();
     function unlock(e){ if(sb&&e&&sb.contains(e.target))return; if(!storyOn)setStory(true); document.removeEventListener('pointerdown',unlock); document.removeEventListener('keydown',unlock); }
     document.addEventListener('pointerdown',unlock); document.addEventListener('keydown',unlock);
-  }); }
+  }); } }
   if(bg)bg.muted=storyOn;
   render();
   if(sb)sb.addEventListener('click',function(){ setStory(!storyOn); });
