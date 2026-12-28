@@ -283,9 +283,9 @@ footer .mark{width:150px;margin:0 auto 14px}
   // site background video: plays with sound only while the welcome video is not playing
   function playBg(){
     if(!bg)return;
-    bg.muted=false;
+    bg.muted=true;
     var p=bg.play();
-    if(p&&p.catch)p.catch(function(){ bg.muted=true; bg.play(); });
+    if(p&&p.catch)p.catch(function(){});
   }
   function pauseBg(){ if(bg){ try{bg.pause();}catch(e){} } }
   // welcome sound on -> site video paused; welcome sound off -> site video plays with sound
