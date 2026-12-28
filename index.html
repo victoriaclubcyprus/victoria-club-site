@@ -155,7 +155,7 @@ footer .mark{width:150px;margin:0 auto 14px}
 
 <main>
   <div class="hero">
-    <video class="bgvid" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true">
+    <video class="bgvid" muted loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true">
       <source src="hero.mp4" type="video/mp4">
     </video>
     <div class="hero-grid">
@@ -276,32 +276,53 @@ footer .mark{width:150px;margin:0 auto 14px}
   function render(){
     si.innerHTML=storyOn?ON:OFF;
     st.textContent=storyOn?'Sesi kapat':'Sesi aç';
-    sb.setAttribute('aria-label',storyOn?'Videonun sesini kapat, arka plan sesine geç':'Videonun sesini aç, arka plan sesini kapat');
+    sb.setAttribute('aria-label',storyOn?'Videonun sesini kapat, site videosunun sesini aç':'Videonun sesini aç, site videosunu durdur');
   }
-  // story sound on -> background silent; story sound off -> background sound on
+  // site background video: plays with sound only while the welcome video is not playing
+  function playBg(){
+    if(!bg)return;
+    bg.muted=false;
+    var p=bg.play();
+    if(p&&p.catch)p.catch(function(){ bg.muted=true; bg.play(); });
+  }
+  function pauseBg(){ if(bg){ try{bg.pause();}catch(e){} } }
+  // welcome sound on -> site video paused; welcome sound off -> site video plays with sound
   function setStory(on){
     storyOn=on;
     v.muted=!on;
-    if(bg){ bg.muted=on; if(!on){ var p=bg.play(); if(p&&p.catch)p.catch(function(){}); } }
+    if(on){ pauseBg(); } else { playBg(); }
     render();
   }
-  // welcome overlay: shown once; after it is closed it does not come back
-  var seen=false; try{ seen=localStorage.getItem('vcIntroSeen')==='1'; }catch(e){}
-  function close(){ try{v.pause();}catch(e){} setStory(false); w.classList.add('closed'); try{ localStorage.setItem('vcIntroSeen','1'); }catch(e){} }
-  if(seen){ w.classList.add('closed'); }
-  else { document.body.appendChild(w); w.classList.add('intro'); v.addEventListener('ended',close); }
-  // try story with sound; if the browser blocks it, keep both muted until the visitor taps
-  if(seen){ storyOn=false; }
-  else { v.muted=false; storyOn=true;
-  var p=v.play();
-  if(p&&p.catch){ p.catch(function(){ v.muted=true; v.play(); storyOn=false; if(bg)bg.muted=true; render();
-    function unlock(e){ if(sb&&e&&sb.contains(e.target))return; if(!storyOn)setStory(true); document.removeEventListener('pointerdown',unlock); document.removeEventListener('keydown',unlock); }
-    document.addEventListener('pointerdown',unlock); document.addEventListener('keydown',unlock);
-  }); } }
-  if(bg)bg.muted=storyOn;
-  render();
-  if(sb)sb.addEventListener('click',function(){ setStory(!storyOn); });
+  function close(){
+    try{v.pause();}catch(e){}
+    storyOn=false;
+    w.classList.add('closed');
+    render();
+    playBg();
+  }
+  // welcome video shows on every page load
+  document.body.appendChild(w); w.classList.add('intro');
+  pauseBg();
+  v.addEventListener('ended',close);
   if(b)b.addEventListener('click',close);
+  if(sb)sb.addEventListener('click',function(){ if(!w.classList.contains('closed')) setStory(!storyOn); });
+  // try welcome video with sound; if the browser blocks it, it stays muted and the site video waits until the visitor taps
+  v.muted=false; storyOn=true; render();
+  var p=v.play();
+  if(p&&p.catch){
+    p.catch(function(){
+      v.muted=true; storyOn=false; render();
+      v.play();
+      function unlock(e){
+        if(sb&&e&&sb.contains(e.target))return;
+        document.removeEventListener('pointerdown',unlock);
+        document.removeEventListener('keydown',unlock);
+        if(!w.classList.contains('closed')&&!storyOn) setStory(true);
+      }
+      document.addEventListener('pointerdown',unlock);
+      document.addEventListener('keydown',unlock);
+    });
+  }
 })();
 </script>
 </body>
