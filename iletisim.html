@@ -54,7 +54,7 @@ a{color:inherit}
 .quick a[aria-label="WhatsApp"]{border-color:rgba(56,255,122,.5);color:var(--led)}
 .quick a[aria-label="WhatsApp"]:hover{background:var(--led);color:#06210f}
 .quick-left{left:18px;right:auto}
-@media (max-width:640px){.quick{right:12px;bottom:12px}.quick-left{left:12px;right:auto}.quick a{width:46px;height:46px}}
+@media (max-width:640px){.quick{right:12px;bottom:12px}.quick-left{left:12px;right:auto}.quick:not(.quick-left) a{width:46px;height:46px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* header */
